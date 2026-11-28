@@ -1,6 +1,7 @@
-# Code only. Everything else (manuscript, docs, results, figures, logs, data, thesis copy) stays local.
+# Code only, plus the repository README in .github/ (GitHub shows it on the front page). Everything else (manuscript, docs, results, figures, logs, data, thesis copy) stays local.
 /*
 !/.gitignore
+!/.github/
 !/experiments/
 /experiments/*
 !/experiments/src/
