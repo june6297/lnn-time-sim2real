@@ -1,0 +1,12 @@
+# Code only. Everything else (manuscript, docs, results, figures, logs, data, thesis copy) stays local.
+/*
+!/.gitignore
+!/experiments/
+/experiments/*
+!/experiments/src/
+
+# Journal-selection scripts (not experiment code)
+/experiments/src/posthoc/journal_timing_*.py
+
+__pycache__/
+*.py[cod]
