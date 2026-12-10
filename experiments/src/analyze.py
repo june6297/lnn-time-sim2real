@@ -1,4 +1,4 @@
-"""Aggregate the stress evaluation: per-variant tables, pre-registered contrasts, probes and the RQ4 proxy analysis.
+"""Aggregate the stress evaluation: per-variant tables, pre-specified contrasts, probes and the RQ4 proxy analysis.
 
 Writes journal/results/*.csv and journal/results/report.md. Read-only on every input.
 """
@@ -164,7 +164,7 @@ def main():
               .groupby(['variant', 'domain', 'cond', 'level']).acc.agg(['mean', 'std', 'count']).reset_index())
     curves.to_csv(RES / 'degradation_curves.csv', index=False)
 
-    # ---------- pre-registered contrasts ----------
+    # ---------- pre-specified contrasts ----------
     allrows = []
     real_clean = lambda v: matrix(df, v, 'real', 'clean', 0, 'acc')
     allrows += contrast_rows(df, 'F1', [('lstm_dt', 'lstm'), ('cfc', 'lstm_dt'), ('lstm_dt', 'lstm_dtc'),
@@ -178,7 +178,7 @@ def main():
                                          ('cfc+AA', 'cfc')], real_clean, 'real clean acc')
     con = pd.DataFrame(allrows)
     con.to_csv(RES / 'contrasts.csv', index=False)
-    rep.append('\n## Pre-registered contrasts (difference in %p, 95% CI hierarchical bootstrap; seed-level permutation p, Holm within family)\n')
+    rep.append('\n## Pre-specified contrasts (difference in %p, 95% CI hierarchical bootstrap; seed-level permutation p, Holm within family)\n')
     rep.append('| family | endpoint | contrast | diff | 95% CI | p | p (Holm) |')
     rep.append('|---|---|---|---|---|---|---|')
     for _, r in con.iterrows():

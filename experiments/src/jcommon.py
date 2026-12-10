@@ -6,7 +6,7 @@ import os
 import sys
 from pathlib import Path
 
-# Self-contained project (/ssd1/choi/drone, copied 2026-11-19 from /ssd1/choi/master_paper; that copy is now an archive):
+# Self-contained project; every path is resolved from the location of this file:
 #   <PROJ>/experiments = this experiment workspace, <PROJ>/inputs = read-only copies of the thesis pipeline inputs
 PROJ = Path(__file__).resolve().parents[2]
 ROOT = PROJ / 'inputs'
@@ -67,7 +67,7 @@ VARIANTS = {
     'lstm+AA+TA': ('lstm', 'real', True, True),
     'lstm_dt+AA+TA': ('lstm_dt', 'real', True, True),
     'cfc+AA+TA': ('cfc', 'real', True, True),
-    # X2 (second pre-registered round, 03_추가실험설계_사전고정.md)
+    # X2 (second round, 03_추가실험설계_사전고정.md)
     'cfc_pure': ('cfc_pure', 'real', False, False),
     'ltc': ('ltc', 'real', False, False),
     'lstm_decay': ('lstm_decay', 'real', False, False),

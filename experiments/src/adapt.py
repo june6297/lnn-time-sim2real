@@ -18,7 +18,7 @@ never used for adaptation). Unlabelled pool = decision frames of the other three
 
   adabn_sym --arch --seed        post hoc (2026-11-19) symmetric AdaBN: trained on sim features re-encoded with BN
                                  statistics of the sim training frames (sim_adabn.pt), tested on the fold's
-                                 real_adabn features; the pre-registered 'adabn' keeps the ImageNet statistics on the
+                                 real_adabn features; the pre-specified 'adabn' keeps the ImageNet statistics on the
                                  sim side (asymmetric, see extract_adabn.py)
 
   none   --arch --seed           F3 (03_…사전고정.md §9): only the sim-only reference of 'base' (no adabn / fstd), used

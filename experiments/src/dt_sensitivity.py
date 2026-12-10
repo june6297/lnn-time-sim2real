@@ -1,4 +1,4 @@
-"""How much do Δt-using models react to Δt at all? (first round: post hoc; X2: pre-registered)
+"""How much do Δt-using models react to Δt at all? (first round: post hoc; X2: pre-specified)
 
 Usage: python dt_sensitivity.py <device>          first-round checkpoints -> results/dt_sensitivity.csv
        python dt_sensitivity.py <device> x2       X2 cells + lstm_dt/cfc, seeds 100-129 -> results/x2_dt_sensitivity.csv

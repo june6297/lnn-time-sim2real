@@ -1,4 +1,4 @@
-"""Post hoc (not pre-registered): does averaging the single-frame model's p(left) over the same 10-frame window
+"""Post hoc (not pre-specified): does averaging the single-frame model's p(left) over the same 10-frame window
 reproduce the real-image gain of the leaky-integrator cells? Real decision windows as in train_fewshot.RealWindows."""
 import sys, json
 import numpy as np, torch
@@ -48,4 +48,6 @@ with torch.inference_mode():
         if accs['mean10']:
             msg += f" | single-frame p averaged over the window: {100*np.mean(accs['mean10']):.1f} ± {100*np.std(accs['mean10']):.1f}"
         print(msg, flush=True)
-json.dump(out, open('/ssd1/choi/drone/experiments/results/posthoc/posthoc_window_avg.json', 'w'))
+dst = jc.J / 'results' / 'posthoc' / 'posthoc_window_avg.json'
+dst.parent.mkdir(parents=True, exist_ok=True)
+json.dump(out, open(dst, 'w'))

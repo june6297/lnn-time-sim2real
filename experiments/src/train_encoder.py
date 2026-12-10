@@ -2,7 +2,7 @@
 accuracy in-process (sequence-macro).
 
 E6 (first round, post hoc): ResNet-18/50, seeds 100-104 -> artifacts/encoder/*.json (default arguments).
-X5 (second round, pre-registered): --x5 adds the four real-image stress conditions of xeval.X5_CONDS and writes
+X5 (second round, pre-specified): --x5 adds the four real-image stress conditions of xeval.X5_CONDS and writes
 <OUT>/x5/*.json; encoders resnet18, resnet50, dinov2_s14, dinov2_b14, clip_b16 (features from extract_fm.py).
 """
 import argparse

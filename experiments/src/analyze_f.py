@@ -1,4 +1,4 @@
-"""Follow-up round F1-F4 (03_추가실험설계_사전고정.md §9, §9.2): tables, pre-registered tests and report.
+"""Follow-up round F1-F4 (03_추가실험설계_사전고정.md §9, §9.2): tables, pre-specified tests and report.
 
 F1  constant-Δt training of CfC-pure / LTC          (stress-eval pickles, seeds 100-129)
 F2  window-averaged single-frame model sf_win10     (pickles written by window_avg_eval.py)
@@ -110,7 +110,7 @@ def part_f2(rep):
     chk = pd.DataFrame(checks)
     rep.append('## F2. Window-averaged single-frame model `sf_win10` (mean p(left) over the received frames of the window)\n')
     dc_f = RES / 'f2_check.csv'
-    if dc_f.exists():  # pre-registered criterion: decision agreement >= 99.9 % (window_avg_check.py)
+    if dc_f.exists():  # pre-specified criterion: decision agreement >= 99.9 % (window_avg_check.py)
         dc = pd.read_csv(dc_f)
         rep.append(f'Check (last frame of the window vs the sf evaluation, decision level, window_avg_check.py): '
                    f'{len(dc)} checkpoints, {dc.windows.sum():,} decisions, agreement min {100 * dc.agreement.min():.3f}% '
@@ -118,7 +118,7 @@ def part_f2(rep):
                    f'differing decisions, all with |p(left) − 0.5| ≤ {dc.max_dist_from_half_differing.max():.1e} '
                    f'(fp16 rounding; max |Δp| {dc.max_abs_p_diff.max():.1e})\n')
     if len(chk):
-        rep.append(f'(Stricter, not pre-registered: identical (sequence × condition) accuracies in '
+        rep.append(f'(Stricter, not pre-specified: identical (sequence × condition) accuracies in '
                    f'{100 * chk.share_identical.min():.2f}–100% of rows per checkpoint.)\n')
     sup = [('sf_win10', 'sf')]
     eq = [('cfc_pure', 'sf_win10'), ('ltc', 'sf_win10')]

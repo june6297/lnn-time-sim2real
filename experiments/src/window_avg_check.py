@@ -1,4 +1,4 @@
-"""F2 pre-registered check at the decision level: the last frame of every window, read from the per-frame
+"""F2 pre-specified check at the decision level: the last frame of every window, read from the per-frame
 probabilities of window_avg_eval.py, against the decisions of stress_eval.run_checkpoint for the same sf
 checkpoint (all 327,220 windows of all conditions). Differences can only come from fp16 rounding (autocast) with
 different batch shapes, so differing decisions must lie at p(left) ≈ 0.5. Writes <results>/f2_check.csv.

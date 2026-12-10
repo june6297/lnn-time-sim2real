@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "experiment_name": "drone_temporal_robustness_v2",
+  "paths": {
+    "dataset_csv": "../dataset/labels.csv",
+    "image_dir": "../dataset/images",
+    "artifacts_dir": "artifacts",
+    "split_manifest": "artifacts/manifests/split_seed42.json",
+    "dataset_audit": "artifacts/manifests/dataset_audit.json",
+    "feature_cache": "artifacts/features/mobilenetv2_pool1x2_fp16.pt"
+  },
+  "data": {
+    "seed": 42,
+    "train_ratio": 0.70,
+    "val_ratio": 0.15,
+    "window_size": 10,
+    "min_prefix_length": 1,
+    "timestamp_format": "%Y%m%d_%H%M%S_%f",
+    "max_delta_t_seconds": 1.0
+  },
+  "encoder": {
+    "name": "mobilenet_v2_imagenet1k_v1",
+    "image_size": 224,
+    "pool_width": 2,
+    "feature_dim": 2560,
+    "cache_dtype": "float16",
+    "batch_size": 64,
+    "num_workers": 4
+  },
+  "model": {
+    "hidden_size": 128,
+    "num_layers": 1,
+    "dropout": 0.3,
+    "cfc_backbone_units": 64,
+    "cfc_backbone_layers": 1
+  },
+  "training": {
+    "epochs": 50,
+    "batch_size": 64,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0001,
+    "gradient_clip": 1.0,
+    "eta_min": 0.000001,
+    "num_workers": 0,
+    "deterministic": true
+  },
+  "evaluation": {
+    "batch_size": 128,
+    "conditions": [
+      {"name": "original", "kind": "none"},
+      {"name": "drop_10", "kind": "independent", "drop_rate": 0.10},
+      {"name": "drop_20", "kind": "independent", "drop_rate": 0.20},
+      {"name": "drop_30", "kind": "independent", "drop_rate": 0.30},
+      {"name": "burst_3", "kind": "burst", "burst_length": 3}
+    ]
+  }
+}
+

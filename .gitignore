@@ -6,6 +6,22 @@
 /experiments/*
 !/experiments/src/
 
+# Thesis-pipeline modules imported by experiments/src and their configuration (unchanged copies); nothing else in inputs/
+!/inputs/
+/inputs/*
+!/inputs/v2/
+/inputs/v2/*
+!/inputs/v2/src/
+/inputs/v2/src/*
+!/inputs/v2/src/common.py
+!/inputs/v2/src/data.py
+!/inputs/v2/src/engine.py
+!/inputs/v2/src/feature_cache.py
+!/inputs/v2/src/models.py
+!/inputs/v2/configs/
+/inputs/v2/configs/*
+!/inputs/v2/configs/experiment.json
+
 # Journal-selection scripts (not experiment code)
 /experiments/src/posthoc/journal_timing_*.py
 

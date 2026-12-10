@@ -6,11 +6,11 @@ statistics; its own (held-out) frames are only encoded. Writes artifacts/feature
 same layout as real_resnet*.pt (features [N, 2560] fp16 in REAL_CACHE order, lengths).
 A sanity check first re-encodes 256 frames with the original statistics and compares them with REAL_CACHE.
 
-Usage: python extract_adabn.py cuda:3          (real side, as pre-registered)
+Usage: python extract_adabn.py cuda:3          (real side, as pre-specified)
        python extract_adabn.py cuda:3 sim      (post hoc, 2026-11-19: source side of the symmetric AdaBN)
 
 Post hoc correction (after the first X4 results): AdaBN (Li et al.) normalises each domain with its own statistics.
-The pre-registered implementation re-estimated the statistics on the real side only, while the classifier was
+The pre-specified implementation re-estimated the statistics on the real side only, while the classifier was
 trained on sim features computed with the ImageNet statistics, so the two sides were normalised differently
 (held-out accuracy fell below chance). 'sim' re-estimates the statistics on the unlabelled sim TRAINING frames and
 re-encodes every sim frame -> artifacts/features/sim_adabn.pt (FeatureStore schema 1). adapt.py adabn_sym trains on

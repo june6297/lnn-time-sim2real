@@ -1,4 +1,4 @@
-"""EXPLORATORY (post hoc, added after the pre-registered results): sim + N labelled real sequences.
+"""EXPLORATORY (post hoc, added after the results of the pre-specified analyses): sim + N labelled real sequences.
 
 Leave-one-flight-block-out: the 128 real sequences form 4 blocks by flown seed (42..45, ~one session each).
 Training = sim train windows + windows of N real sequences drawn (balanced L/R, nested in N for a seed) from the

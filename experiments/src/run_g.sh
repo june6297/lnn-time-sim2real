@@ -4,8 +4,8 @@
 # Usage: bash run_g.sh <cuda device> [n processes on that device]      (GPU 1 is never used)
 set -euo pipefail
 cd "$(dirname "$0")"
-export PYTHONPATH=/ssd1/choi/drone/experiments/.pylib OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 TQDM_DISABLE=1
-PY=$HOME/anaconda3/envs/df/bin/python
+export PYTHONPATH="$(cd .. && pwd)/.pylib" OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 TQDM_DISABLE=1
+PY=${PY:-$HOME/anaconda3/envs/df/bin/python}
 DEV=${1:-cuda:0}
 NS=${2:-4}
 if [ "$DEV" = "cuda:1" ]; then echo "GPU 1 is reserved for other measurements" >&2; exit 1; fi

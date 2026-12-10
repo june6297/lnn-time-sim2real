@@ -1,4 +1,4 @@
-"""Second-round (03_추가실험설계_사전고정.md) analysis: X1-X6 tables, pre-registered tests and report.
+"""Second-round (03_추가실험설계_사전고정.md) analysis: X1-X6 tables, pre-specified tests and report.
 
 Writes <results>/x1_equivalence.csv, x1_degradation.csv, x2_cells.csv, x2_contrasts.csv, x2_sensitivity.csv,
 x3_posctrl.csv, x4_adapt.csv, x4_tests.csv, x5_encoders.csv, x5_tests.csv and report_x.md. Parts whose inputs are

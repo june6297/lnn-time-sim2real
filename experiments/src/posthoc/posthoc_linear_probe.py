@@ -1,4 +1,4 @@
-"""Post hoc diagnostic (not pre-registered): per-frame linear probes for each encoder.
+"""Post hoc diagnostic (not pre-specified): per-frame linear probes for each encoder.
 sim->real: logistic regression trained on sim TRAIN frames, tested on real decision frames (transfer).
 real->real: leave-one-flight-block-out CV on real frames (is the L/R information linearly present in real features?)."""
 import sys, json
@@ -38,4 +38,6 @@ for enc in ['mobilenetv2', 'resnet18', 'resnet50', 'dinov2_s14', 'dinov2_b14', '
     s2r, r2r = probe(Xs, Xr)
     out[enc] = dict(sim_to_real=float(s2r), real_cv=r2r, dim=int(Xs.shape[1]))
     print(f'{enc:12s} dim {Xs.shape[1]:5d}  sim->real {100*s2r:5.1f}%   real->real (leave-one-block-out) {100*r2r:5.1f}%', flush=True)
-json.dump(out, open('/ssd1/choi/drone/experiments/results/posthoc/posthoc_linear_probe.json', 'w'), indent=1)
+dst = jc.J / 'results' / 'posthoc' / 'posthoc_linear_probe.json'
+dst.parent.mkdir(parents=True, exist_ok=True)
+json.dump(out, open(dst, 'w'), indent=1)
